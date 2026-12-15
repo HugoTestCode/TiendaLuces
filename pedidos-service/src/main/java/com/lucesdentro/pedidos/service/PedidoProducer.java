@@ -5,6 +5,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
+import java.util.concurrent.TimeUnit;
+
 @Service
 public class PedidoProducer {
 
@@ -16,7 +18,15 @@ public class PedidoProducer {
         this.topic=topic;
     }
 
-    public void enviar(PedidoCreado pedido){
-        kafkaTemplate.send(topic,pedido.pedidoId(),pedido);
+    public Boolean enviar(PedidoCreado pedido){
+        try
+        {
+            kafkaTemplate.send(topic,pedido.pedidoId(),pedido).get(10, TimeUnit.SECONDS);
+        }
+        catch(Exception e){
+            return false;
+        }
+
+        return true;
     }
 }
