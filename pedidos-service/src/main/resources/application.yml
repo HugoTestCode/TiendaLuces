@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: pedidos-service
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+
+app:
+  topics:
+    pedidos-creados: orders.created
+server:
+  port: 8081   # el 8080 lo usa otro contenedor de tu Mac

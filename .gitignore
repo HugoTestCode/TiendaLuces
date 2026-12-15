@@ -1,0 +1,42 @@
+# --- Build ---
+target/
+
+# --- IDEs ---
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+
+# --- Sistema ---
+.DS_Store
+
+# --- Secretos y configuración local (NUNCA al repositorio) ---
+# Variables de entorno para docker compose / apps (p. ej. contraseña de Postgres)
+.env
+.env.*
+!.env.example
+
+# Configuración local de Spring con credenciales reales
+application-local.yml
+application-local.yaml
+application-local.properties
+**/src/main/resources/application-secret*.*
+
+# Certificados, claves y keystores (por si activas SSL/SASL en Kafka)
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.keystore
+*.truststore
+client.properties
+*-jaas.conf
+
+# Ajustes personales de Maven (pueden llevar credenciales de repositorios)
+.mvn/settings.xml
+settings-security.xml
+
+# Logs
+*.log
+logs/
