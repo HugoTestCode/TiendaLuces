@@ -7,7 +7,7 @@ services:
     image: apache/kafka:4.4.0
     container_name: kafka
     ports:
-      - "9092:9092"   # para tus apps Java que corren en tu Mac
+      - "127.0.0.1:9092:9092"   # para tus apps Java que corren en tu Mac
     environment:
       CLUSTER_ID: "kafka-orders-local-01"
       KAFKA_NODE_ID: 1
@@ -45,7 +45,7 @@ services:
     image: kafbat/kafka-ui:v1.5.1
     container_name: kafka-ui
     ports:
-      - "8090:8080"   # http://localhost:8090 (el 8080 lo dejamos para los servicios Spring)
+      - "127.0.0.1:8090:8080"   # http://localhost:8090 (el 8080 lo dejamos para los servicios Spring)
     environment:
       KAFKA_CLUSTERS_0_NAME: local
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
