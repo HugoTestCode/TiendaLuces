@@ -12,4 +12,4 @@ app:
   topics:
     pedidos-creados: orders.created
 server:
-  port: 8081   # el 8080 lo usa otro contenedor de tu Mac
+  port: 8081
