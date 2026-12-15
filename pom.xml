@@ -4,7 +4,6 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- Heredamos de Spring Boot para que gestione las versiones (kafka-clients, spring-kafka, logback...) -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
@@ -25,6 +24,5 @@
 
     <modules>
         <module>pedidos-service</module>
-        <!-- Se irán añadiendo: notificaciones-service, inventario-service, pagos-service -->
     </modules>
 </project>
